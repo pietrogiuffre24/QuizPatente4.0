@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0284C7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>QuizApp 4.0 - Quiz Patente</title>
+  <link id="app-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%230284C7'/%3E%3Ccircle cx='54' cy='54' r='28' fill='none' stroke='%23FFF' stroke-width='10'/%3E%3Cline x1='74' y1='74' x2='96' y2='96' stroke='%23FFF' stroke-width='10' stroke-linecap='round'/%3E%3Ctext x='60' y='112' text-anchor='middle' fill='%23E2E8F0' font-family='sans-serif' font-weight='900' font-size='16'%3E4.0%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%230284C7'/%3E%3Ccircle cx='54' cy='54' r='28' fill='none' stroke='%23FFF' stroke-width='10'/%3E%3Cline x1='74' y1='74' x2='96' y2='96' stroke='%23FFF' stroke-width='10' stroke-linecap='round'/%3E%3Ctext x='60' y='112' text-anchor='middle' fill='%23E2E8F0' font-family='sans-serif' font-weight='900' font-size='16'%3E4.0%3C/text%3E%3C/svg%3E" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #F8FAFC; color: #0F172A; min-height: 100vh; }
+    .cover { background: linear-gradient(180deg, #0284C7 0%, #0369A1 100%); color: #FFF; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 36px 20px; text-align: center; }
+    .logo-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .logo-row { display: flex; align-items: center; justify-content: center; gap: 3px; }
+    .q-lens { width: 54px; height: 54px; border: 6px solid #FFF; border-radius: 50%; position: relative; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; }
+    .q-lens::after { content: ""; position: absolute; width: 20px; height: 6px; background: #FFF; bottom: -5px; right: -9px; transform: rotate(45deg); border-radius: 3px; }
+    .logo-text { font-size: 38px; font-weight: 900; letter-spacing: 3px; }
+    .ver-pill { background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.45); padding: 4px 20px; border-radius: 99px; font-size: 22px; font-weight: 900; letter-spacing: 3px; color: #E2E8F0; }
+    .btn-start { background: #FFF; color: #0284C7; border: 2px solid #CBD5E1; padding: 16px 60px; font-size: 20px; font-weight: 900; border-radius: 14px; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+    .topbar { background: #FFF; border-bottom: 2px solid #CBD5E1; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; position: sticky; top: 0; z-index: 20; }
+    .nav-brand { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 900; color: #0284C7; font-size: 16px; }
+    .mini-q { width: 26px; height: 26px; border: 3.5px solid #0284C7; border-radius: 50%; position: relative; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+    .mini-q::after { content: ""; position: absolute; width: 9px; height: 3.5px; background: #0284C7; bottom: -3px; right: -5px; transform: rotate(45deg); border-radius: 2px; }
+    .flags { display: flex; gap: 4px; }
+    .flag-btn { border: 2px solid #CBD5E1; background: #FFF; border-radius: 8px; padding: 4px 7px; font-size: 15px; cursor: pointer; }
+    .flag-btn.active { border-color: #0284C7; background: #E0F2FE; }
+    .icon-btn { background: #F1F5F9; border: 1px solid #CBD5E1; padding: 7px 11px; border-radius: 8px; font-weight: 700; cursor: pointer; color: #0F172A; font-size: 13px; }
+    .container { max-width: 820px; margin: 0 auto; padding: 16px 14px 60px; }
+    .card { background: #FFF; border: 1.5px solid #CBD5E1; border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+    .cat-card { display: flex; align-items: center; justify-content: space-between; cursor: pointer; border-left-width: 8px; padding-left: 10px; }
+    .sub-btn { display: block; width: 100%; text-align: left; background: #F8FAFC; border: 1px solid #CBD5E1; padding: 12px 14px; border-radius: 10px; margin-top: 8px; font-weight: 700; cursor: pointer; }
+    .primary-btn { background: #0284C7; color: #FFF; border: none; padding: 14px 18px; border-radius: 12px; font-size: 15px; font-weight: 800; width: 100%; cursor: pointer; }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+    .menu-tile { background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 14px 10px; text-align: center; font-weight: 800; cursor: pointer; font-size: 14px; }
+    .arg-row { display: flex; align-items: center; justify-content: space-between; background: #FFF; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 11px 14px; margin-bottom: 8px; cursor: pointer; }
+    .donut { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .donut-inner { width: 32px; height: 32px; background: #FFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+    .block-tabs { display: flex; gap: 6px; margin-bottom: 8px; overflow-x: auto; }
+    .block-tab { flex: 1; padding: 8px; border: 1.5px solid #CBD5E1; background: #FFF; border-radius: 8px; font-weight: 800; cursor: pointer; text-align: center; }
+    .block-tab.active { background: #0284C7; color: #FFF; border-color: #0284C7; }
+    .q-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: 14px; }
+    .q-num { border: 1.5px solid #CBD5E1; background: #FFF; padding: 6px 0; text-align: center; font-weight: 700; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .q-num.answered { background: #0284C7; color: #FFF; border-color: #0284C7; }
+    .q-num.flagged { background: #EAB308; color: #0F172A; border-color: #CA8A04; }
+    .q-num.current { outline: 2px solid #0F172A; }
+    .vf-row { display: flex; gap: 12px; margin-top: 16px; }
+    .vf-btn { flex: 1; padding: 16px; font-size: 20px; font-weight: 900; border-radius: 12px; border: 2px solid #CBD5E1; background: #FFF; cursor: pointer; }
+    .vf-btn.selected { background: #0284C7; color: #FFF; border-color: #0284C7; }
+    .vf-btn.correct { background: #16A34A; color: #FFF; border-color: #16A34A; }
+    .vf-btn.wrong { background: #DC2626; color: #FFF; border-color: #DC2626; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-box { background: #FFF; border: 2px solid #CBD5E1; border-radius: 16px; padding: 22px; max-width: 440px; width: 100%; }
+    .blur-card { border: 2px dashed #94A3B8; text-align: center; padding: 22px 16px; border-radius: 14px; background: linear-gradient(135deg, #FCE7F3, #E0F2FE); }
+    .license-card { background: linear-gradient(135deg, #FCE7F3 0%, #E0F2FE 100%); border: 2px solid #0284C7; border-radius: 16px; padding: 16px; }
+  </style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<script>
+const DB_KEY = 'qp40_v3';
+let state = JSON.parse(localStorage.getItem(DB_KEY)) || { lang: 'it', audio: true, currentUser: '', adminUser: 'admin26', adminPass: 'quizpatente.26', users: {}, customQuestions: [], tutDone: false };
+function saveState() { localStorage.setItem(DB_KEY, JSON.stringify(state)); }
+const I18N = {
+  it: { welcome: 'BENVENUTO', confirm: 'CONFERMA', sim: 'Simulazione Esame', args: 'Quiz per Argomento', errors: 'Ripasso Errori', stats: 'Statistiche', unlock: 'SBLOCCA', deliver: 'Consegna Scheda', closeWarn: 'Sei sicuro di voler chiudere? Devi ancora finire la scheda.', emptyWarn: 'Hai lasciato delle domande senza risposta (verranno contate come errori). Vuoi consegnare comunque la scheda?', lockWarn: "Prima devi completare l'esame!", yes: 'SÌ', no: 'NO', pass: 'IDONEO', fail: 'RESPINTO', noErr: 'Nessun errore da ripassare!' },
+  en: { welcome: 'WELCOME', confirm: 'CONFIRM', sim: 'Exam Simulation', args: 'Quizzes by Topic', errors: 'Review Mistakes', stats: 'Statistics', unlock: 'UNLOCK', deliver: 'Submit Test', closeWarn: 'Are you sure you want to close? You still have to finish the test.', emptyWarn: 'You left unanswered questions (they will count as errors). Submit anyway?', lockWarn: 'You must complete the exam first!', yes: 'YES', no: 'NO', pass: 'PASSED', fail: 'FAILED', noErr: 'No mistakes to review!' },
+  de: { welcome: 'WILLKOMMEN', confirm: 'BESTÄTIGEN', sim: 'Prüfungssimulation', args: 'Quiz nach Thema', errors: 'Fehler wiederholen', stats: 'Statistiken', unlock: 'FREISCHALTEN', deliver: 'Bogen abgeben', closeWarn: 'Möchten Sie wirklich schließen? Der Bogen ist noch nicht fertig.', emptyWarn: 'Es gibt unbeantwortete Fragen (zählen als Fehler). Trotzdem abgeben?', lockWarn: 'Du musst zuerst die Prüfung abschließen!', yes: 'JA', no: 'NEIN', pass: 'BESTANDEN', fail: 'NICHT BESTANDEN', noErr: 'Keine Fehler zum Wiederholen!' },
+  fr: { welcome: 'BIENVENUE', confirm: 'CONFIRMER', sim: "Simulation d'Examen", args: 'Quiz par Thème', errors: 'Réviser les Erreurs', stats: 'Statistiques', unlock: 'DÉBLOQUER', deliver: 'Valider la Fiche', closeWarn: 'Voulez-vous vraiment fermer ? Vous devez encore finir la fiche.', emptyWarn: 'Des questions sont sans réponse (comptées comme erreurs). Valider quand même ?', lockWarn: "Tu dois d'abord terminer l'examen !", yes: 'OUI', no: 'NON', pass: 'ADMIS', fail: 'REFUSÉ', noErr: 'Aucune erreur à réviser !' },
+es: { welcome: 'BIENVENIDO', confirm: 'CONFIRMAR', sim: 'Simulación de Examen', args: 'Test por Tema', errors: 'Repasar Errores', stats: 'Estadísticas', unlock: 'DESBLOQUEAR', deliver: 'Entregar Ficha', closeWarn: '¿Seguro que quieres cerrar? Aún debes terminar la ficha.', emptyWarn: 'Has dejado preguntas sin responder (contarán como errores). ¿Entregar igual?', lockWarn: '¡Primero debes completar el examen!', yes: 'SÍ', no: 'NO', pass: 'APTO', fail: 'SUSPENSO', noErr: '¡No hay errores para repasar!' }
+};
+function t(k) { return (I18N[state.lang] && I18N[state.lang][k]) || I18N.it[k] || k; }
+const CATEGORIES = [
+  { id: 'cat1', title: 'AM, A1/A2/A e B1/B/BE', color: '#0284C7', subs: [
+    { id: 'AM', name: 'Patente AM (Ciclomotori)', mins: 20, total: 30, maxErr: 3, badge: 'AM' },
+    { id: 'A', name: 'Patenti A1, A2, A (Moto)', mins: 20, total: 30, maxErr: 3, badge: 'AM • A1' },
+    { id: 'B', name: 'Patenti B1, B, BE (Auto)', mins: 20, total: 30, maxErr: 3, badge: 'AM • A1 • B' }
+  ]},
+  { id: 'cat2', title: 'Patenti Superiori C e D', color: '#EA580C', subs: [
+    { id: 'C1', name: 'Patenti C1, C1E', mins: 20, total: 20, maxErr: 2, badge: 'AM • A1 • B • C1E' },
+    { id: 'C', name: 'Patenti C, CE', mins: 40, total: 40, maxErr: 4, badge: 'AM • A1 • B • CE' },
+    { id: 'D1', name: 'Patenti D1, D1E', mins: 20, total: 20, maxErr: 2, badge: 'AM • A1 • B • D1E' },
+    { id: 'D', name: 'Patenti D, DE', mins: 40, total: 40, maxErr: 4, badge: 'AM • A1 • B • DE' }
+  ]},
+  { id: 'cat3', title: 'CQC Merci e Persone', color: '#16A34A', subs: [
+    { id: 'CQC_BASE', name: 'CQC Base Completo', mins: 90, total: 70, maxErr: 7, badge: 'CQC BASE' },
+    { id: 'CQC_EST', name: 'CQC Estensione / Ripristino', mins: 40, total: 30, maxErr: 3, badge: 'CQC EST.' }
+  ]},
+  { id: 'cat4', title: 'CAP KA / KB – Taxi e NCC', color: '#7C3AED', subs: [{ id: 'CAP', name: 'Abilitazione CAP KA / KB', mins: 30, total: 20, maxErr: 2, badge: 'CAP KA/KB' }] },
+  { id: 'cat5', title: 'Patente Nautica', color: '#1E3A8A', subs: [
+    { id: 'NAUT_12', name: 'Entro 12 Miglia dalla Costa', mins: 30, total: 20, maxErr: 4, badge: 'NAUTICA 12M' },
+    { id: 'NAUT_INF', name: 'Senza Limiti dalla Costa', mins: 20, total: 13, maxErr: 2, badge: 'NAUTICA SL' }
+  ]},
+  { id: 'cat6', title: 'Revisione Patente', color: '#D97706', subs: [
+    { id: 'REV_AM', name: 'Revisione AM', mins: 20, total: 20, maxErr: 2, badge: 'REV. AM' },
+    { id: 'REV_ALL', name: 'Revisione A1/A2/A, B1/B/BE, C, D', mins: 30, total: 30, maxErr: 3, badge: 'REV. GUIDA' }
+  ]}
+];
+const TOPICS = [
+  { id: 1, name: '1. Definizioni stradali e doveri', color: '#334155' }, { id: 2, name: '2. Segnali di pericolo', color: '#DC2626' },
+  { id: 3, name: '3. Segnali di precedenza', color: '#EA580C' }, { id: 4, name: '4. Segnali di divieto', color: '#991B1B' },
+  { id: 5, name: '5. Segnali di obbligo', color: '#1D4ED8' }, { id: 6, name: '6. Segnali di indicazione', color: '#2563EB' },
+  { id: 7, name: '7. Segnali temporanei e cantiere', color: '#D97706' }, { id: 8, name: '8. Pannelli integrativi', color: '#0284C7' },
+  { id: 9, name: '9. Segnaletica orizzontale', color: '#CA8A04' }, { id: 10, name: '10. Semafori e agenti del traffico', color: '#EAB308' },
+  { id: 11, name: '11. Limiti di velocità', color: '#0284C7' }, { id: 12, name: '12. Distanza di sicurezza', color: '#0EA5E9' },
+  { id: 13, name: '13. Norme sulla circolazione', color: '#16A34A' }, { id: 14, name: '14. Precedenza agli incroci', color: '#EA580C' },
+  { id: 15, name: '15. Norme sul sorpasso', color: '#15803D' }, { id: 16, name: '16. Fermata, sosta e arresto', color: '#0284C7' },
+  { id: 17, name: '17. Autostrade, gallerie e traino', color: '#16A34A' }, { id: 18, name: '18. Uso delle luci e spie', color: '#CA8A04' },
+  { id: 19, name: '19. Cinture, casco e seggiolini', color: '#7C3AED' }, { id: 20, name: '20. Patenti, punti e documenti', color: '#334155' },
+  { id: 21, name: '21. Prevenzione e incidenti', color: '#DC2626' }, { id: 22, name: '22. Alcol, droga e primo soccorso', color: '#7C3AED' },
+  { id: 23, name: '23. Responsabilità e assicurazione RCA', color: '#475569' }, { id: 24, name: '24. Consumi e rispetto ambiente', color: '#16A34A' },
+  { id: 25, name: '25. Manutenzione e stabilità veicolo', color: '#991B1B' }
+];
+const BASE_QUIZ = [
+  { topic: 1, text: "La carreggiata comprende le piste ciclabili e i marciapiedi.", ans: false, exp: "Marciapiedi e piste ciclabili sono fuori dalla carreggiata." },
+  { topic: 2, text: "I segnali di pericolo sono posti di norma a 150 metri prima del punto pericoloso.", ans: true, exp: "È la distanza standard di preavviso dei segnali di pericolo." },
+  { topic: 3, text: "Il segnale DARE PRECEDENZA impone sempre di fermarsi prima di impegnare l'incrocio.", ans: false, exp: "Impone di rallentare e fermarsi solo se sopraggiungono veicoli." },
+  { topic: 4, text: "Il segnale DIVIETO DI TRANSITO vieta la circolazione a tutti i veicoli in entrambi i sensi.", ans: true, exp: "Vale per tutti i veicoli in entrambe le direzioni." },
+  { topic: 5, text: "Il segnale ROTATORIA obbliga i conducenti a circolare secondo il senso indicato dalle frecce.", ans: true, exp: "È un segnale di obbligo circolare blu." },
+  { topic: 11, text: "Sulle autostrade il limite massimo di velocità per le autovetture è di 130 km/h.", ans: true, exp: "130 km/h in condizioni meteo normali." },
+  { topic: 12, text: "La distanza di sicurezza deve essere sempre commisurata anche alla velocità del veicolo.", ans: true, exp: "Più si va veloci, maggiore deve essere la distanza." },
+  { topic: 14, text: "Negli incroci senza segnali vige l'obbligo di dare la precedenza a chi proviene da sinistra.", ans: false, exp: "Vige la precedenza a destra." },
+  { topic: 15, text: "È vietato il sorpasso in prossimità o in corrispondenza dei dossi su strade a doppio senso.", ans: true, exp: "La visibilità è ridotta ed è molto pericoloso." },
+  { topic: 19, text: "L'uso delle cinture di sicurezza è obbligatorio anche per i passeggeri dei sedili posteriori.", ans: true, exp: "È obbligatorio su tutti i posti dotati di cintura." }
+];
+const RHYMES = {
+  ab: { ok: ["Semaforo verde, strada spianata, questa patente te la sei meritata!"], ko: ["Freno a mano tirato e freccia sbagliata, ripassa i segnali e riprova la volata!"] },
+  sup: { ok: ["Motore potente e guida perfetta, anche il mezzo pesante ormai ti aspetta!"], ko: ["Carico pesante e curva stretta, ripassa il manuale senza alcuna fretta!"] },
+  naut: { ok: ["Vento in poppa e rotta tracciata, la patente nautica hai conquistata!"], ko: ["Ancora in porto e vela ammainata, studia le boe per la prossima traversata!"] }
+};
+let view = 'cover', openCat = null, currentSub = null, quizMode = 'sim', quizList = [], qIdx = 0, answers = {}, flagged = {}, timerSec = 0, timerInt = null, lastResult = null;
+function speak(txt) {
+  if (!state.audio || !window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = state.lang === 'en' ? 'en-US' : state.lang === 'de' ? 'de-DE' : state.lang === 'fr' ? 'fr-FR' : state.lang === 'es' ? 'es-ES' : 'it-IT';
+  speechSynthesis.speak(u);
+}
+function getProg(subId) {
+  const u = state.users[state.currentUser];
+  if (!u.progress[subId]) u.progress[subId] = { topics: {}, right: 0, wrong: 0, errors: [], simPassed: false, unlocked: false, unlockDate: '' };
+  return u.progress[subId];
+}
+function renderTopbar() {
+  const fl = [{c:'it',e:'🇮🇹'},{c:'en',e:'🇬🇧'},{c:'de',e:'🇩🇪'},{c:'fr',e:'🇫🇷'},{c:'es',e:'🇪🇸'}];
+  return `<div class="topbar no-print"><div class="nav-brand" onclick="view='home';render()"><span class="mini-q">Q</span><span>UIZAPP 4.0</span></div><div class="flags">${fl.map(f=>`<button class="flag-btn ${state.lang===f.c?'active':''}" onclick="state.lang='${f.c}';saveState();render()">${f.e}</button>`).join('')}</div><div style="display:flex;gap:6px"><button class="icon-btn" onclick="state.audio=!state.audio;saveState();render()">${state.audio?'🔊':'🔇'}</button><button class="icon-btn" onclick="openAdminLogin()">Admin</button></div></div>`;
+}
+function render() {
+  const app = document.getElementById('app');
+  if (view === 'cover') {
+    app.innerHTML = `<div class="cover"><div class="logo-wrap"><div class="logo-row"><div class="q-lens">Q</div><span class="logo-text">UIZAPP</span></div><div class="ver-pill">4.0</div></div><svg width="310" height="165" viewBox="0 0 340 180" fill="none"><path d="M48 128 L38 124 C34 114, 38 98, 52 94 L76 88 C92 56, 126 44, 178 44 C224 44, 252 60, 268 88 L292 94 C306 98, 310 114, 306 124 L296 128" stroke="#FFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255,255,255,0.14)"/><path d="M116 44 C146 39, 186 39, 214 44" stroke="#E2E8F0" stroke-width="4" stroke-dasharray="6 4"/><path d="M90 86 L108 55 L162 55 L162 86 Z" stroke="#FFF" stroke-width="4" fill="rgba(255,255,255,0.18)"/><path d="M174 86 L174 55 L226 55 L248 86 Z" stroke="#FFF" stroke-width="4" fill="rgba(255,255,255,0.18)"/><circle cx="48" cy="104" r="9" fill="#FEF08A" stroke="#FFF" stroke-width="3"/><rect x="30" y="122" width="22" height="9" rx="4" fill="#E2E8F0"/><rect x="290" y="122" width="22" height="9" rx="4" fill="#E2E8F0"/><line x1="124" y1="98" x2="142" y2="98" stroke="#FFF" stroke-width="4" stroke-linecap="round"/><path d="M62 132 A28 28 0 0 1 118 132" stroke="#FFF" stroke-width="5"/><path d="M222 132 A28 28 0 0 1 278 132" stroke="#FFF" stroke-width="5"/><circle cx="90" cy="134" r="23" fill="#0F172A" stroke="#FFF" stroke-width="5"/><circle cx="90" cy="134" r="11" fill="#E2E8F0"/><circle cx="250" cy="134" r="23" fill="#0F172A" stroke="#FFF" stroke-width="5"/><circle cx="250" cy="134" r="11" fill="#E2E8F0"/></svg><button class="btn-start" onclick="view='home';render()">INIZIA</button></div>`;
+  } else if (view === 'home') {
+    app.innerHTML = renderTopbar() + `<div class="container"><div class="card"><div style="font-weight:900;font-size:18px;color:#0284C7;margin-bottom:10px">${state.currentUser ? t('welcome') + ' ' + state.currentUser.toUpperCase() : t('welcome')}</div><div style="display:flex;gap:8px"><input id="uname" value="${state.currentUser}" placeholder="Inserisci il tuo nome..." style="flex:1;padding:10px 12px;border:1.5px solid #CBD5E1;border-radius:10px;font-weight:700"><button class="primary-btn" style="width:auto" onclick="setName()">${t('confirm')}</button></div></div>${CATEGORIES.map(c=>`<div class="card"><div class="cat-card" style="border-left-color:${c.color}" onclick="openCat=(openCat==='${c.id}'?null:'${c.id}');render()"><b>${c.title}</b><span>${openCat===c.id?'▲':'▼'}</span></div>${openCat===c.id?c.subs.map(s=>`<button class="sub-btn" onclick="selectSub('${c.id}','${s.id}')">${s.name} • ${s.mins} min / ${s.total} dom.</button>`).join(''):''}</div>`).join('')}</div>`;
+  } else if (view === 'license') {
+    const prog = getProg(currentSub.id);
+    const avg = Math.round(TOPICS.reduce((a, tp) => a + (prog.topics[tp.id] || 0), 0) / TOPICS.length);
+    app.innerHTML = renderTopbar() + `<div class="container"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#0284C7">${currentSub.name}</b><button class="icon-btn" onclick="view='home';render()">← Indietro</button></div><button class="primary-btn" style="margin-top:12px" onclick="startQuiz('sim')">${t('sim')} (${currentSub.mins} min)</button><div class="menu-grid"><div class="menu-tile" onclick="startQuiz('errors')">🔁 ${t('errors')} (${prog.errors.length})</div><div class="menu-tile" onclick="view='stats';render()">📊 ${t('stats')} (${avg}%)</div></div></div><div class="card"><div style="font-weight:800;margin-bottom:10px">${t('args')}</div>${TOPICS.map(tp=>{const p=prog.topics[tp.id]||0;return`<div class="arg-row" onclick="startQuiz('topic',${tp.id})"><span style="font-weight:700">${tp.name}</span><div class="donut" style="background:conic-gradient(${tp.color} ${p*3.6}deg,#E2E8F0 0deg)"><div class="donut-inner">${p}%</div></div></div>`}).join('')}</div>${prog.unlocked?`<div class="license-card"><b style="color:#0284C7">PATENTE UFFICIALE ABILITATA</b><div style="display:flex;gap:12px;align-items:center;margin-top:8px"><div style="font-size:46px">🤡</div><div><b>${state.currentUser.toUpperCase()}</b><br>4a. ${prog.unlockDate}<br><b style="color:#0284C7">${currentSub.badge}</b></div></div></div>`:`<div class="blur-card"><div style="filter:blur(4px);margin-bottom:8px">TESSERA RISERVATA 100%</div><button class="primary-btn" style="width:auto" onclick="tryUnlock()">${t('unlock')}</button></div>`}</div>`;
+  } else if (view === 'stats') {
+    const prog = getProg(currentSub.id);
+    const tot = prog.right + prog.wrong;
+    const acc = tot ? Math.round((prog.right / tot) * 100) : 0;
+    app.innerHTML = renderTopbar() + `<div class="container"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#0284C7">${t('stats')} • ${currentSub.name}</b><button class="icon-btn" onclick="view='license';render()">← Indietro</button></div><div class="menu-grid"><div class="menu-tile" style="color:#16A34A">Esatte: ${prog.right}</div><div class="menu-tile" style="color:#DC2626">Errate: ${prog.wrong}</div><div class="menu-tile">Precisione: ${acc}%</div><div class="menu-tile">Errori salvati: ${prog.errors.length}</div></div></div></div>`;
+  }
+else if (view === 'quiz') {
+    const q = quizList[qIdx];
+    const groups = Math.ceil(quizList.length / 10), curGroup = Math.floor(qIdx / 10);
+    app.innerHTML = renderTopbar() + `<div class="container"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="color:#0284C7">${quizMode==='sim'?'Tempo: '+Math.floor(timerSec/60)+':'+String(timerSec%60).padStart(2,'0'):(quizMode==='errors'?t('errors'):'Allenamento')}</b><button class="icon-btn" style="background:#FEE2E2;color:#DC2626" onclick="askCloseQuiz()">X</button></div>${quizMode==='sim'?`<div class="block-tabs">${Array.from({length:groups},(_,g)=>`<div class="block-tab ${g===curGroup?'active':''}" onclick="qIdx=${g*10};render()">${g*10+1}-${Math.min((g+1)*10,quizList.length)}</div>`).join('')}</div><div class="q-grid">${Array.from({length:Math.min(10,quizList.length-curGroup*10)},(_,i)=>{const idx=curGroup*10+i;const cls=flagged[idx]?'flagged':(answers[idx]!==undefined?'answered':'');return`<div class="q-num ${cls} ${idx===qIdx?'current':''}" onclick="qIdx=${idx};render()">${idx+1}</div>`}).join('')}</div>`:''}<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:17px">${qIdx+1}) ${q.text}</b><button class="icon-btn" onclick="speak('${q.text.replace(/'/g,"\\'")}')">🔊</button></div><div class="vf-row"><button class="vf-btn ${answers[qIdx]===true?(quizMode!=='sim'?(q.ans===true?'correct':'wrong'):'selected'):''}" onclick="answerQ(true)">V</button><button class="vf-btn ${answers[qIdx]===false?(quizMode!=='sim'?(q.ans===false?'correct':'wrong'):'selected'):''}" onclick="answerQ(false)">F</button></div>${quizMode!=='sim'&&answers[qIdx]!==undefined&&answers[qIdx]!==q.ans?`<div style="margin-top:12px;padding:10px;background:#FEF2F2;border:1.5px solid #DC2626;border-radius:10px;color:#991B1B"><b>Risposta esatta: ${q.ans?'VERO':'FALSO'}</b><br>${q.exp}</div>`:''}<div style="display:flex;justify-content:space-between;margin-top:16px;gap:8px"><button class="icon-btn" onclick="if(qIdx>0){qIdx--;render()}">Indietro</button>${quizMode==='sim'?`<button class="icon-btn" style="background:#FEF9C3" onclick="flagged[${qIdx}]=!flagged[${qIdx}];render()">Rivedi</button>`:''}${qIdx<quizList.length-1?`<button class="primary-btn" style="width:auto" onclick="qIdx++;render()">Avanti</button>`:`<button class="primary-btn" style="width:auto;background:#16A34A" onclick="askSubmitQuiz()">${quizMode==='sim'?t('deliver'):'Fine'}</button>`}</div></div></div>`;
+  } else if (view === 'result') {
+    const passed = lastResult.errors <= currentSub.maxErr;
+    app.innerHTML = renderTopbar() + `<div class="container"><div class="card" style="text-align:center"><div style="font-size:32px;font-weight:900;color:${passed?'#16A34A':'#DC2626'}">${passed?t('pass'):t('fail')}</div><div style="font-weight:800;margin:10px 0;color:${passed?'#16A34A':'#DC2626'}">"${lastResult.rhyme}"</div><div>Errori: ${lastResult.errors} / Max: ${currentSub.maxErr}</div><button class="primary-btn" style="margin-top:14px" onclick="view='license';render()">Torna alla Patente</button></div>${lastResult.wrongList.map(w=>`<div class="card" style="border-left:6px solid #DC2626"><b>${w.text}</b><br><span style="color:#16A34A">Esatta: ${w.ans?'VERO':'FALSO'}</span><br><small>${w.exp}</small></div>`).join('')}</div>`;
+  } else if (view === 'admin') {
+    app.innerHTML = renderTopbar() + `<div class="container"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>Pannello Admin (${state.adminUser})</b><button class="icon-btn" onclick="view='home';render()">Esci</button></div><div style="margin-top:12px"><b>Importa Listati (JSON):</b> <input type="file" accept=".json" onchange="importListato(event)"></div></div><div class="card"><b>Allievi (${Object.keys(state.users).length})</b>${Object.keys(state.users).map(u=>`<div style="border:1px solid #CBD5E1;border-radius:10px;padding:10px;margin-top:8px"><div style="display:flex;justify-content:space-between"><b>${u}</b><button class="icon-btn" style="color:#DC2626" onclick="delete state.users['${u}'];saveState();render()">Elimina</button></div>${(state.users[u].history||[]).map((h,hi)=>`<div style="display:flex;justify-content:space-between;margin-top:6px;font-size:13px"><span>${h.subName} • ${h.passed?'IDONEO':'RESPINTO'} (${h.errors} err)</span><button class="icon-btn" onclick="printSheet('${u}',${hi})">Stampa Scheda</button></div>`).join('')}</div>`).join('')}</div></div>`;
+  }
+}
+function setName() { const v = document.getElementById('uname').value.trim(); if (!v) return alert('Inserisci il tuo nome'); state.currentUser = v; if (!state.users[v]) state.users[v] = { progress: {}, history: [] }; saveState(); render(); }
+function selectSub(cid, sid) { if (!state.currentUser) return alert('Inserisci prima il tuo nome!'); const c = CATEGORIES.find(x => x.id === cid); currentSub = c.subs.find(s => s.id === sid); view = 'license'; render(); }
+function saveErr(subId, q) { const p = getProg(subId); if (!p.errors.some(x => x.text === q.text)) p.errors.push(q); }
+function startQuiz(mode, tid) {
+  const p = getProg(currentSub.id);
+  if (mode === 'errors') {
+    if (!p.errors.length) return showModal(t('noErr'), null, true);
+    quizMode = 'errors'; qIdx = 0; answers = {}; flagged = {}; quizList = [...p.errors]; view = 'quiz'; render(); return;
+  }
+  quizMode = mode; qIdx = 0; answers = {}; flagged = {};
+  const pool = [...BASE_QUIZ, ...state.customQuestions].sort(() => Math.random() - 0.5);
+  const count = mode === 'sim' ? currentSub.total : 10;
+  quizList = Array.from({ length: count }, (_, i) => pool[i % pool.length]);
+  if (mode === 'sim') { timerSec = currentSub.mins * 60; clearInterval(timerInt); timerInt = setInterval(() => { timerSec--; if (timerSec <= 0) finishSim(); else if (view === 'quiz') render(); }, 1000); }
+  view = 'quiz'; render();
+}
+function answerQ(val) {
+  answers[qIdx] = val;
+  if (quizMode !== 'sim') {
+    const p = getProg(currentSub.id); const q = quizList[qIdx];
+    if (quizMode === 'topic') { const tid = q.topic || 1; p.topics[tid] = Math.min(100, (p.topics[tid] || 0) + 10); }
+    if (val === q.ans) { p.right++; if (quizMode === 'errors') p.errors = p.errors.filter(x => x.text !== q.text); }
+    else { p.wrong++; saveErr(currentSub.id, q); }
+    saveState();
+  }
+  render();
+}
+function askCloseQuiz() { if (Object.keys(answers).length < quizList.length) showModal(t('closeWarn'), () => { clearInterval(timerInt); view = 'license'; render(); }); else { clearInterval(timerInt); view = 'license'; render(); } }
+function askSubmitQuiz() { if (quizMode !== 'sim') { view = 'license'; render(); return; } if (Object.keys(answers).length < quizList.length) showModal(t('emptyWarn'), finishSim); else finishSim(); }
+function finishSim() {
+  clearInterval(timerInt); let errors = 0; const wrongList = [], details = [];
+  quizList.forEach((q, i) => { if (answers[i] !== q.ans) { errors++; wrongList.push(q); saveErr(currentSub.id, q); } details.push({ text: q.text, ans: q.ans, userAns: answers[i] }); });
+  const passed = errors <= currentSub.maxErr;
+  const grp = currentSub.id.startsWith('NAUT') ? 'naut' : (['AM','A','B','REV_AM','REV_ALL'].includes(currentSub.id) ? 'ab' : 'sup');
+  const rArr = RHYMES[grp][passed ? 'ok' : 'ko']; const rhyme = rArr[Math.floor(Math.random() * rArr.length)];
+  const p = getProg(currentSub.id); p.right += (quizList.length - errors); p.wrong += errors; if (passed) p.simPassed = true;
+  state.users[state.currentUser].history.unshift({ subName: currentSub.name, date: new Date().toLocaleString('it-IT'), passed, errors, total: quizList.length, details });
+  saveState(); lastResult = { errors, wrongList, rhyme }; view = 'result'; render(); speak(rhyme);
+}
+function tryUnlock() { const p = getProg(currentSub.id); const all100 = TOPICS.every(tp => (p.topics[tp.id] || 0) >= 100); if (!all100 || !p.simPassed) return showModal(t('lockWarn'), null, true); p.unlocked = true; p.unlockDate = new Date().toLocaleDateString('it-IT'); saveState(); render(); }
+function openAdminLogin() { document.getElementById('modal-root').innerHTML = `<div class="modal-bg"><div class="modal-box"><b>Accesso Admin</b><input id="adm-u" placeholder="Nome Utente" style="width:100%;padding:10px;border:1.5px solid #CBD5E1;border-radius:8px;margin:10px 0"><input id="adm-p" type="password" placeholder="Password" style="width:100%;padding:10px;border:1.5px solid #CBD5E1;border-radius:8px;margin-bottom:12px"><div style="display:flex;gap:8px"><button class="icon-btn" style="flex:1" onclick="closeModal()">Annulla</button><button class="primary-btn" style="flex:1" onclick="checkAdmin()">Entra</button></div></div></div>`; }
+function checkAdmin() { if (document.getElementById('adm-u').value === state.adminUser && document.getElementById('adm-p').value === state.adminPass) { closeModal(); view = 'admin'; render(); } else alert('Credenziali non valide'); }
+function importListato(e) { const f = e.target.files; if (!f) return; const r = new FileReader(); r.onload = () => { try { const arr = JSON.parse(r.result); const ex = new Set([...BASE_QUIZ, ...state.customQuestions].map(x => x.text.trim().toLowerCase())); let add = 0; arr.forEach(it => { if (it.text && !ex.has(it.text.trim().toLowerCase())) { state.customQuestions.push(it); ex.add(it.text.trim().toLowerCase()); add++; } }); saveState(); alert('Importate ' + add + ' nuove domande.'); } catch { alert('JSON non valido'); } }; r.readAsText(f); }
+
+
