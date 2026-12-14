@@ -672,6 +672,7 @@ async function loadLocalDatabase() {
         exp: item.exp || item.explanation || '',
         image: item.image || null
       }));
+      if (typeof saveState === 'function') saveState();
     }
   } catch (e) {
     console.warn('Uso domande predefinite:', e);
