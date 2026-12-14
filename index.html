@@ -691,7 +691,7 @@ async function loadLocalDatabase() {
           image: item.image || null
         };
       });
-      if (typeof saveState === 'function') saveState();
+      saveState();
     }
   } catch (e) {
     console.warn('Uso domande predefinite:', e);
