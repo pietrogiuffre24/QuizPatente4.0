@@ -357,10 +357,7 @@ if (view === 'cover') {
         return '<div class="arg-row" onclick="startQuiz(\'topic\',' + tp.id + ')"><span style="font-weight:700">' + tp.name + '</span><div class="donut" style="background:conic-gradient(' + tp.color + ' ' + (p*3.6) + 'deg,#E2E8F0 0deg)"><div class="donut-inner">' + p + '%</div></div></div>';
       }).join(''),
       '</div>',
-      prog.unlocked
-        ? '<div class="license-card"><b style="color:#0284C7">PATENTE UFFICIALE ABILITATA</b><div style="display:flex;gap:12px;align-items:center;margin-top:8px"><div style="font-size:46px">🎓</div><div><b>' + fullName + '</b><br>4a. ' + prog.unlockDate + '<br><b style="color:#0284C7">' + currentSub.badge + '</b></div></div></div>'
-        : '<div class="blur-card"><div style="filter:blur(4px);margin-bottom:8px">TESSERA RISERVATA 100%</div><button class="primary-btn" style="width:auto" onclick="tryUnlock()">SBLOCCA</button></div>',
-      '</div>'
+      
     ].join('');
 
   } else if (view === 'stats') {
