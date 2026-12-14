@@ -505,8 +505,8 @@ function startQuiz(mode, tid) {
     const filtered = allQuestions.filter(q => q.topic === tid);
     if (filtered.length > 0) allQuestions = filtered;
   }
-  const pool = allQuestions.sort(() => Math.random() - 0.5);
-    const count = mode === 'sim' ? currentSub.total : Math.min(10, pool.length);
+  const pool = mode === 'sim' ? allQuestions.slice().sort(() => Math.random() - 0.5) : allQuestions;
+  const count = mode === 'sim' ? currentSub.total : pool.length;
   quizList = Array.from({ length: count }, (_, i) => pool[i % pool.length]);
   if (mode === 'sim') {
     timerSec = currentSub.mins * 60;
