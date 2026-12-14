@@ -663,15 +663,34 @@ async function loadLocalDatabase() {
     const data = await res.json();
     const rawList = Array.isArray(data) ? data : (data.extra || data.questions || []);
     if (rawList.length > 0) {
-      state.customQuestions = rawList.map((item, idx) => ({
-        id: item.id || ('q_' + idx),
-        group: item.group || 'base',
-        topic: String(item.topic || '01'),
-        text: item.text || '',
-        ans: item.ans !== undefined ? Boolean(item.ans) : (String(item.answer).toLowerCase() === 'true' || item.answer === true),
-        exp: item.exp || item.explanation || '',
-        image: item.image || null
-      }));
+      state.customQuestions = rawList.map((item, idx) => {
+        const rawTopic = String(item.topic || '1');
+        const numMatch = rawTopic.match(/\d+/);
+        const topicId = numMatch ? parseInt(numMatch[0], 10) : 1;
+        const g = String(item.group || '').toLowerCase();
+        let subId = 'B';
+        if (g.includes('am')) subId = 'AM';
+        else if (g.includes('a1') || g.includes('a2') || g === 'a') subId = 'A';
+        else if (g.includes('c1')) subId = 'C1';
+        else if (g === 'c' || g.includes('ce')) subId = 'C';
+        else if (g.includes('d1')) subId = 'D1';
+        else if (g === 'd' || g.includes('de')) subId = 'D';
+        else if (g.includes('merci')) subId = 'CQC_MERCI';
+        else if (g.includes('persone')) subId = 'CQC_PERSONE';
+        else if (g.includes('base') || g.includes('cqc')) subId = 'CQC_BASE';
+        else if (g.includes('cap') || g.includes('kb') || g.includes('ka')) subId = 'CAP';
+        else if (g.includes('naut')) subId = 'NAUT_12';
+        return {
+          id: item.id || ('q_' + idx),
+          subId: subId,
+          group: item.group || 'base',
+          topic: topicId,
+          text: item.text || '',
+          ans: item.ans !== undefined ? Boolean(item.ans) : (String(item.answer).toLowerCase() === 'true' || item.answer === true),
+          exp: item.exp || item.explanation || '',
+          image: item.image || null
+        };
+      });
       if (typeof saveState === 'function') saveState();
     }
   } catch (e) {
