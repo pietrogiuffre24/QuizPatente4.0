@@ -663,21 +663,15 @@ async function loadLocalDatabase() {
     const data = await res.json();
     const rawList = Array.isArray(data) ? data : (data.extra || data.questions || []);
     if (rawList.length > 0) {
-      state.questions = rawList.map((item, idx) => {
-        const rawTopic = String(item.topic || '01');
-        const numMatch = rawTopic.match(/\d+/);
-        const topicNum = numMatch ? String(parseInt(numMatch[0], 10)).padStart(2, '0') : '01';
-        return {
-          id: item.id || ('q_' + idx),
-          group: item.group || 'base',
-          rawTopic: rawTopic,
-          topic: topicNum,
-          text: item.text || '',
-          ans: item.ans !== undefined ? Boolean(item.ans) : (String(item.answer).toLowerCase() === 'true' || item.answer === true),
-          exp: item.exp || item.explanation || '',
-          image: item.image || null
-        };
-      });
+      state.customQuestions = rawList.map((item, idx) => ({
+        id: item.id || ('q_' + idx),
+        group: item.group || 'base',
+        topic: String(item.topic || '01'),
+        text: item.text || '',
+        ans: item.ans !== undefined ? Boolean(item.ans) : (String(item.answer).toLowerCase() === 'true' || item.answer === true),
+        exp: item.exp || item.explanation || '',
+        image: item.image || null
+      }));
     }
   } catch (e) {
     console.warn('Uso domande predefinite:', e);
