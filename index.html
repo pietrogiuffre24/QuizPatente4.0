@@ -500,7 +500,7 @@ function startQuiz(mode, tid) {
     quizMode = 'errors'; currentTopicId = null; qIdx = 0; answers = {}; flagged = {}; quizList = [...p.errors]; view = 'quiz'; render(); return;
   }
   quizMode = mode; currentTopicId = tid || null; qIdx = 0; answers = {}; flagged = {};
-  let allQuestions = state.customQuestions.filter(q => !q.subId || q.subId === currentSub.id || (currentSub.id === 'REV_ALL' && q.subId === 'B') || (currentSub.id === 'REV_AM' && q.subId === 'AM'));
+ let allQuestions = state.customQuestions.filter(q => (['B','A','A1','A2','B1','BE','REV_ALL'].includes(currentSub.id) && q.subId === 'B') || (['AM','REV_AM'].includes(currentSub.id) && (q.subId === 'AM' || q.subId === 'B')) || (['C','C1','CE','C1E'].includes(currentSub.id) && q.subId === 'C') || (['D','D1','DE','D1E'].includes(currentSub.id) && q.subId === 'D') || (['CQC_BASE','CQC_EST'].includes(currentSub.id) && q.subId === 'CQC_BASE') || q.subId === currentSub.id || (currentSub.id === 'NAUT_INF' && q.subId === 'NAUT_12'));
   if (!allQuestions.length) allQuestions = [...BASE_QUIZ, ...state.customQuestions];
   if (mode === 'topic' && tid) {
     const filtered = allQuestions.filter(q => q.topic === tid);
@@ -668,19 +668,18 @@ async function loadLocalDatabase() {
         const rawTopic = String(item.topic || '1');
         const numMatch = rawTopic.match(/\d+/);
         const topicId = numMatch ? parseInt(numMatch[0], 10) : 1;
-        const g = String(item.group || '').toLowerCase();
+        const g = String(item.group || 'base').toLowerCase();
+        const tLow = rawTopic.toLowerCase();
         let subId = 'B';
-        if (g.includes('am')) subId = 'AM';
-        else if (g.includes('a1') || g.includes('a2') || g === 'a') subId = 'A';
-        else if (g.includes('c1')) subId = 'C1';
-        else if (g === 'c' || g.includes('ce')) subId = 'C';
-        else if (g.includes('d1')) subId = 'D1';
-        else if (g === 'd' || g.includes('de')) subId = 'D';
-        else if (g.includes('merci')) subId = 'CQC_MERCI';
-        else if (g.includes('persone')) subId = 'CQC_PERSONE';
-        else if (g.includes('base') || g.includes('cqc')) subId = 'CQC_BASE';
-        else if (g.includes('cap') || g.includes('kb') || g.includes('ka')) subId = 'CAP';
-        else if (g.includes('naut')) subId = 'NAUT_12';
+        if (g === 'base') subId = tLow.startsWith('am') ? 'AM' : 'B';
+        else if (g === 'sup') subId = tLow.includes('d') ? 'D' : 'C';
+        else if (g === 'cqc') {
+          if (tLow.includes('merc') || tLow.includes('_m')) subId = 'CQC_MERCI';
+          else if (tLow.includes('pers') || tLow.includes('_p')) subId = 'CQC_PERSONE';
+          else subId = 'CQC_BASE';
+        }
+        else if (g === 'cap') subId = 'CAP';
+        else if (g === 'nautica') subId = 'NAUT_12';
         return {
           id: item.id || ('q_' + idx),
           subId: subId,
