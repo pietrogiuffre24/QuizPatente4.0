@@ -500,7 +500,8 @@ function startQuiz(mode, tid) {
     quizMode = 'errors'; currentTopicId = null; qIdx = 0; answers = {}; flagged = {}; quizList = [...p.errors]; view = 'quiz'; render(); return;
   }
   quizMode = mode; currentTopicId = tid || null; qIdx = 0; answers = {}; flagged = {};
-  let allQuestions = [...BASE_QUIZ, ...state.customQuestions];
+  let allQuestions = state.customQuestions.filter(q => !q.subId || q.subId === currentSub.id || (currentSub.id === 'REV_ALL' && q.subId === 'B') || (currentSub.id === 'REV_AM' && q.subId === 'AM'));
+  if (!allQuestions.length) allQuestions = [...BASE_QUIZ, ...state.customQuestions];
   if (mode === 'topic' && tid) {
     const filtered = allQuestions.filter(q => q.topic === tid);
     if (filtered.length > 0) allQuestions = filtered;
