@@ -798,7 +798,7 @@ function printSheet(user, hi) {
   w.document.write('<html><head><title>Scheda ' + user + '</title><style>body{font-family:sans-serif;padding:20px}table{width:100%;border-collapse:collapse;margin-top:15px}td,th{border:1px solid #ccc;padding:8px;text-align:left}</style></head><body><h2>Scheda Esame - ' + user + '</h2><p><b>Categoria:</b> ' + h.subName + ' | <b>Data:</b> ' + h.date + '</p><p><b>Esito:</b> ' + (h.passed ? 'IDONEO' : 'RESPINTO') + ' (Errori: ' + h.errors + '/' + h.total + ')</p><table><tr><th>#</th><th>Domanda</th><th>Corretta</th><th>Risposta</th></tr>' + h.details.map((d,i)=>'<tr><td>'+(i+1)+'</td><td>'+d.text+'</td><td>'+(d.ans?'V':'F')+'</td><td>'+(d.userAns===undefined?'-':(d.userAns?'V':'F'))+'</td></tr>').join('') + '</table><script>window.print();<\/script></body></html>');
   w.document.close();
 }
-
+}
 checkRoute();
 </script>
 </body>
