@@ -671,7 +671,7 @@ async function loadLocalDatabase() {
         const g = String(item.group || 'base').toLowerCase();
         const tLow = rawTopic.toLowerCase();
         let subId = 'B';
-        if (g === 'base') subId = tLow.startsWith('am') ? 'AM' : 'B';
+        if (g === 'base') subId = 'B';
         else if (g === 'sup') subId = tLow.includes('d') ? 'D' : 'C';
         else if (g === 'cqc') {
           if (tLow.includes('merc') || tLow.includes('_m')) subId = 'CQC_MERCI';
